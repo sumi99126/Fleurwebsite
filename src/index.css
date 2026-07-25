@@ -1,0 +1,918 @@
+/* 
+  Fleur Pop — Design System & Global Styles
+  Luxury Florist eCommerce Experience
+*/
+
+:root {
+  /* Color Palette */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F8F8F8;
+  --color-text-primary: #111111;
+  --color-text-secondary: #555555;
+  --color-text-muted: #888888;
+  --color-accent: #F4EFE9;
+  --color-accent-dark: #E6DFD5;
+  --color-accent-green: #2C3E30; /* Subtle natural dark green */
+  --color-accent-green-light: #E9ECE9; /* Soft pale sage background */
+  --color-accent-pink: #FAF0EE; /* Soft warm blush pink background */
+  --color-accent-rose: #E5C3BA; /* Dusky rose/gold accent */
+  --color-accent-pink-light: #FFF8F6; /* Extremely soft rose tint */
+  --color-border: #EAEAEA;
+  --color-border-dark: #D1D1D1;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Transitions */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-lazy: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  /* Header/Nav Height */
+  --header-height: 80px;
+}
+
+/* Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-bg-primary);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  line-height: 1.6;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* Premium Pink Footer Styling */
+footer {
+  background-color: #522B32 !important;
+  color: #FFFFFF !important;
+}
+
+footer h4 {
+  color: #FFFFFF !important;
+}
+
+footer p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: color 0.2s, opacity 0.2s !important;
+}
+
+footer a:hover {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+footer .newsletter-input {
+  border-bottom-color: rgba(255, 255, 255, 0.4) !important;
+  color: #FFFFFF !important;
+}
+
+footer .newsletter-input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+footer .newsletter-input:focus {
+  border-bottom-color: #FFFFFF !important;
+}
+
+footer button[type="submit"] {
+  color: #FFFFFF !important;
+}
+
+footer .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+footer .footer-bottom div,
+footer .footer-bottom a {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+footer .footer-bottom a:hover {
+  color: #FFFFFF !important;
+}
+
+
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.01em;
+}
+
+p, .font-sans {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Minimalist thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Utility Classes */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-lg);
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--spacing-md);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+  margin: var(--spacing-md) 0;
+}
+
+/* Premium Button Style (Magnetic / Editorial) */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--color-text-primary);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 400;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.btn-editorial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-text-primary);
+  transform: translateY(100%);
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.btn-editorial:hover {
+  color: var(--color-bg-primary);
+}
+
+.btn-editorial:hover::before {
+  transform: translateY(0);
+}
+
+/* Loading animations */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+/* Floating animation for bouquet card */
+@keyframes floatBouquet {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+.float-bouquet {
+  animation: floatBouquet 6s ease-in-out infinite;
+}
+
+/* Scroll indicator animation */
+@keyframes scrollDown {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  50% { transform: translate(-50%, 12px); opacity: 1; }
+  100% { transform: translate(-50%, 24px); opacity: 0; }
+}
+
+.scroll-down-dot {
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+/* Input styles for Newsletter */
+.newsletter-input {
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  width: 100%;
+  background: transparent;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.newsletter-input:focus {
+  border-color: var(--color-text-primary);
+}
+
+/* Card glassmorphism overlays */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Helpers for visibility toggles */
+.mobile-only-flex {
+  display: none !important;
+}
+
+/* Sticky layout columns */
+.sticky-column {
+  position: sticky;
+  top: 120px;
+}
+
+/* Absolute Customizer Preview Badges */
+.badge-roses {
+  position: absolute;
+  top: 20px;
+  left: -20px;
+  z-index: 12;
+}
+.badge-ribbon {
+  position: absolute;
+  top: 120px;
+  right: -25px;
+  z-index: 12;
+}
+.badge-vase {
+  position: absolute;
+  bottom: 120px;
+  left: -30px;
+  z-index: 12;
+}
+.badge-card {
+  position: absolute;
+  bottom: 20px;
+  right: -15px;
+  z-index: 12;
+}
+
+/* Mobile Responsiveness Helpers */
+@media (max-width: 991px) {
+  :root {
+    --spacing-lg: 2rem;
+    --spacing-xl: 4.5rem;
+  }
+
+  .site-header {
+    padding: 0 0.75rem !important;
+    grid-template-columns: auto 1fr auto !important;
+  }
+
+  .site-header-nav {
+    display: none !important;
+  }
+
+  .mobile-only-flex {
+    display: flex !important;
+  }
+
+  /* Hide non-essential nav icons on mobile */
+  .nav-icon-customize,
+  .nav-icon-divider {
+    display: none !important;
+  }
+
+  /* Reduce logo padding */
+  .site-header-logo {
+    padding: 0 0.5rem !important;
+  }
+
+  .site-header-logo img {
+    height: 50px !important;
+  }
+
+  .shop-main-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .shop-sidebar {
+    position: static !important;
+    margin-bottom: 2rem;
+  }
+
+  .shop-products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .pdp-layout-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  /* PDP: Trust badges — stack to 1 column */
+  .pdp-trust-badges {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* PDP: Gifts grid — single column */
+  .pdp-gifts-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* PDP: Add to cart actions — stack */
+  .pdp-actions-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+  }
+
+  .pdp-actions-row > div,
+  .pdp-actions-row > button {
+    width: 100% !important;
+    flex: none !important;
+    height: 48px !important;
+  }
+
+  /* PDP: Rating row — wrap on tablet */
+  .pdp-rating-row {
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Shop: Sort/search toolbar — stack */
+  .shop-toolbar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+
+  .shop-toolbar-left {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.75rem !important;
+  }
+
+  .shop-toolbar-left > div {
+    max-width: 100% !important;
+  }
+
+  /* Shop: Title sizing */
+  .shop-content-title {
+    font-size: 2rem !important;
+  }
+
+  /* Contact: Hero needs header offset */
+  .contact-hero {
+    padding-top: calc(var(--header-height) + 4rem) !important;
+  }
+
+  /* Contact page map — reposition elements */
+  .contact-map-ateneo-label {
+    display: none !important;
+  }
+
+  .contact-map-street-label {
+    left: 12px !important;
+    font-size: 0.55rem !important;
+  }
+
+  .contact-map-marker-text {
+    left: auto !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: 12px !important;
+    font-size: 0.7rem !important;
+  }
+
+  /* Hero section */
+  .hero-section {
+    height: 100vh !important;
+    min-height: 600px !important;
+  }
+
+  /* About / Philosophy section — stack columns */
+  .about-grid > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Bouquet builder — stack columns */
+  .builder-grid > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  .builder-left {
+    padding-right: 0 !important;
+  }
+
+  /* Why Choose Us — stack columns */
+  .why-grid > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Weddings/Events — cards fill width */
+  .events-card {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Location section — stack columns */
+  .location-grid > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Footer grid — stack into 2 columns */
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .footer-grid > * {
+    grid-column: span 1 !important;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1 !important;
+  }
+
+  .footer-newsletter {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Quick View Modal — stack image/details */
+  .quickview-modal {
+    grid-template-columns: 1fr !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+
+  .quickview-image {
+    min-height: 280px !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    grid-column: 1 / -1 !important;
+  }
+
+  .quickview-details {
+    padding: 2rem 1.5rem !important;
+    grid-column: 1 / -1 !important;
+  }
+
+  .quickview-title {
+    font-size: 1.6rem !important;
+  }
+
+  .quickview-overlay-wrapper {
+    padding: 0.75rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-md: 1.5rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 3.5rem;
+  }
+
+  .grid-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .grid-layout > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Prevent any section from overflowing viewport */
+  main, section, footer {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Products grid — single column */
+  .products-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Disable sticky columns in single column flow */
+  .sticky-column {
+    position: static !important;
+  }
+
+  /* Bring Customizer Preview Badges inside the card viewports */
+  .badge-roses {
+    left: 10px !important;
+    top: 10px !important;
+  }
+  .badge-ribbon {
+    right: 10px !important;
+    top: 50px !important;
+  }
+  .badge-vase {
+    left: 10px !important;
+    bottom: 50px !important;
+  }
+  .badge-card {
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+
+  /* Hero text adjustments */
+  .hero-section {
+    height: 100vh !important;
+    min-height: 550px !important;
+  }
+
+  /* CTA Section — reduce padding on mobile */
+  .cta-section {
+    padding: 5rem 0 !important;
+  }
+
+  /* Builder chip grid — single column on small screens */
+  .builder-chips {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Builder price + CTA row — stack vertically */
+  .builder-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Bouquet preview card — reduce padding */
+  .builder-preview-card {
+    padding: 1.5rem !important;
+  }
+
+  /* Why Choose Us — reduce gap between items */
+  .why-row {
+    gap: 1rem !important;
+    padding: 1.75rem 0 !important;
+  }
+
+  .why-number {
+    font-size: 1.8rem !important;
+    min-width: 2rem !important;
+  }
+
+  /* Events cards — reduce inner padding */
+  .events-card {
+    padding: 2rem 1.5rem !important;
+    min-height: auto !important;
+  }
+
+  /* Location map — reduce height on mobile, fix absolute positions */
+  .location-map {
+    height: 300px !important;
+    overflow: hidden !important;
+  }
+
+  .map-label-fleurpop {
+    left: auto !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: 12px !important;
+    padding: 8px 12px !important;
+  }
+
+  .map-pin {
+    left: 50% !important;
+    top: 45% !important;
+  }
+
+  /* Hide Ateneo label on mobile — overflows */
+  .location-map svg line,
+  .location-map svg rect {
+    display: block;
+  }
+
+  /* PDP: Title smaller on mobile */
+  .pdp-product-title {
+    font-size: 2rem !important;
+    line-height: 1.15 !important;
+  }
+
+  /* PDP: Price badge row wrap */
+  .pdp-price-row {
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+  }
+
+  /* PDP: Image height reduce */
+  .pdp-main-image {
+    height: 360px !important;
+  }
+
+  /* PDP: Qty selector and add to cart buttons stack beautifully */
+  .pdp-qty-selector {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .pdp-add-to-cart-btn {
+    width: 100% !important;
+  }
+
+  /* Shop: Sort select full width */
+  .shop-sort-select {
+    width: 100% !important;
+    min-width: unset !important;
+  }
+
+  /* Testimonials carousel — adjust left padding */
+  .testimonials-carousel {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  /* Footer — full single column */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .footer-grid > * {
+    grid-column: 1 / -1 !important;
+    padding-left: 0 !important;
+  }
+
+  /* Footer bottom row — center on small */
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 1.5rem !important;
+  }
+
+  .footer-social {
+    justify-content: center !important;
+  }
+
+  /* Search overlay — smaller font */
+  .search-input {
+    font-size: 1.1rem !important;
+  }
+
+  /* Quick View Modal — smaller on mobile */
+  .quickview-modal {
+    grid-template-columns: 1fr !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+    margin: 1rem !important;
+  }
+
+  .quickview-image {
+    min-height: 220px !important;
+    max-height: 260px !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  .quickview-details {
+    padding: 1.5rem !important;
+  }
+
+  .quickview-title {
+    font-size: 1.4rem !important;
+  }
+
+  .quickview-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+
+  .quickview-qty {
+    width: 100% !important;
+    justify-content: center !important;
+    flex: none !important;
+    height: 48px !important;
+  }
+
+  .quickview-add-btn {
+    width: 100% !important;
+    flex: none !important;
+    height: 48px !important;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  :root {
+    --spacing-xl: 2.5rem;
+    --header-height: 64px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8vw, 3rem) !important;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 6vw, 2.2rem) !important;
+  }
+
+  /* Hero — reduce button group gap */
+  .hero-cta-group {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+  }
+
+  .hero-cta-group > button {
+    width: 100% !important;
+  }
+
+  /* Products grid — single column with smaller gap */
+  .products-grid,
+  .shop-products-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Reduce logo further on very small screens */
+  .site-header-logo img {
+    height: 36px !important;
+  }
+
+  .site-header {
+    padding: 0 0.5rem !important;
+  }
+
+  .site-header-actions button {
+    padding: 4px !important;
+  }
+
+  /* Testimonials carousel — narrower cards */
+  .testimonial-card {
+    min-width: 250px !important;
+    max-width: 270px !important;
+    padding: 1.75rem 1.25rem !important;
+  }
+
+  /* Builder badges — hide on very small screens to prevent overflow */
+  .badge-roses,
+  .badge-ribbon,
+  .badge-vase,
+  .badge-card {
+    display: none !important;
+  }
+
+  /* PDP: Further reduce title */
+  .pdp-product-title {
+    font-size: 1.6rem !important;
+  }
+
+  /* PDP: Smaller image */
+  .pdp-main-image {
+    height: 280px !important;
+  }
+
+  /* PDP: Price text smaller */
+  .pdp-price-text {
+    font-size: 1.5rem !important;
+  }
+
+  /* PDP: Gifts grid — smaller padding */
+  .pdp-gifts-grid > div {
+    padding: 0.75rem !important;
+  }
+
+  /* Shop: Content title even smaller */
+  .shop-content-title {
+    font-size: 1.6rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Contact: Hero section smaller */
+  .contact-hero {
+    padding-top: calc(var(--header-height) + 2rem) !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* Contact: Form card reduce padding */
+  .contact-form-card {
+    padding: 1.5rem !important;
+  }
+
+  .contact-info-card {
+    padding: 1.5rem !important;
+  }
+
+  /* Contact: Map smaller */
+  .contact-map-container {
+    height: 260px !important;
+  }
+
+  /* Events cards — smaller padding */
+  .events-card {
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  /* Testimonials carousel — even smaller padding */
+  .testimonials-carousel {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    gap: 1rem !important;
+  }
+}
+
+/* ── Contact Page Styles ────────────────────────────────────────── */
+.contact-input:focus {
+  border-color: #522B32 !important;
+  box-shadow: 0 0 0 3px rgba(82, 43, 50, 0.08) !important;
+}
+
+@media (max-width: 991px) {
+  .contact-layout-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+}
